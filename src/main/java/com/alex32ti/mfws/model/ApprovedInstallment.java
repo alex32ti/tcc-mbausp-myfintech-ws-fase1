@@ -8,7 +8,12 @@ import java.time.LocalDate;
 import java.time.LocalDateTime;
 
 @Entity
-@Table(name = "approved_installments")
+@Table(name = "approved_installments",
+       indexes = {
+           @Index(name = "idx_approved_installments_credit_request", columnList = "credit_request_id"),
+           @Index(name = "idx_approved_installments_number", columnList = "credit_request_id, installment_number"),
+           @Index(name = "idx_approved_installments_due_date", columnList = "due_date")
+       })
 @Getter
 @Setter
 @NoArgsConstructor
@@ -24,25 +29,25 @@ public class ApprovedInstallment {
     @JoinColumn(name = "credit_request_id", nullable = false)
     private CreditRequest creditRequest;
 
-    @Column(nullable = false)
+    @Column(name = "installment_number", nullable = false)
     private Integer installmentNumber;        // Número da parcela (1, 2, 3...)
 
-    @Column(nullable = false)
+    @Column(name = "installment_order", nullable = false)
     private Integer installmentOrder;         // Ordem da parcela incluindo carência
 
-    @Column(nullable = false)
+    @Column(name = "due_date", nullable = false)
     private LocalDate dueDate;               // Data de vencimento
 
-    @Column(nullable = false, precision = 15, scale = 2)
+    @Column(name = "amount", nullable = false, precision = 15, scale = 2)
     private BigDecimal amount;               // Valor total da parcela
 
-    @Column(nullable = false, precision = 15, scale = 2)
+    @Column(name = "principal", nullable = false, precision = 15, scale = 2)
     private BigDecimal principal;            // Parte da parcela que amortiza o principal
 
-    @Column(nullable = false, precision = 15, scale = 2)
+    @Column(name = "interest", nullable = false, precision = 15, scale = 2)
     private BigDecimal interest;             // Parte da parcela que é juros
 
-    @Column(nullable = false, precision = 15, scale = 2)
+    @Column(name = "outstanding_balance", nullable = false, precision = 15, scale = 2)
     private BigDecimal outstandingBalance;   // Saldo devedor após pagamento desta parcela
 
     @Column(name = "created_at")

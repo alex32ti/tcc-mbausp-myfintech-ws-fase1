@@ -12,3 +12,12 @@ CREATE TABLE staff (
     INDEX idx_staff_person (person_id),
     INDEX idx_staff_matricula (matricula)
 );
+
+-- Inserir funcionários de exemplo (Pedro e Ana são funcionários)
+INSERT INTO staff (person_id, matricula) VALUES
+(3, 'FUNC001'),
+(4, 'FUNC002');
+
+-- Carlos é tanto cliente quanto funcionário
+INSERT INTO staff (person_id, matricula) VALUES
+(5, 'FUNC003');

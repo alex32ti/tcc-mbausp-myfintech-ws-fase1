@@ -20,6 +20,8 @@ public class LoanType {
 
     @Column(length = 50)
     private String name;
+    
+    @Column(length = 255)
     private String description;
 
     @Enumerated(EnumType.STRING)

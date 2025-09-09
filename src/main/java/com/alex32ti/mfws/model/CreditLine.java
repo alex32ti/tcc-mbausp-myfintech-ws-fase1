@@ -20,17 +20,32 @@ public class CreditLine {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+    @Column(name = "name")
     private String name;
+    
+    @Column(name = "description")
     private String description;
 
     @ManyToOne
+    @JoinColumn(name = "loan_type_id")
     private LoanType loanType;
 
+    @Column(name = "interest_rate", precision = 38, scale = 2)
     private BigDecimal interestRate;
+    
+    @Column(name = "max_months")
     private Integer maxMonths;
+    
+    @Column(name = "min_months")
     private Integer minMonths;
+    
+    @Column(name = "max_amount", precision = 38, scale = 2)
     private BigDecimal maxAmount;
+    
+    @Column(name = "min_amount", precision = 38, scale = 2)
     private BigDecimal minAmount;
+    
+    @Column(name = "max_grace_period")
     private Integer maxGracePeriod;
 
 

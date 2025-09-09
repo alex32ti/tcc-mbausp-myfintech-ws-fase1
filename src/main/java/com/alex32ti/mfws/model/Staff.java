@@ -7,7 +7,10 @@ import lombok.NoArgsConstructor;
 import lombok.Setter;
 
 @Entity
-@Table(name = "staff")
+@Table(name = "staff", indexes = {
+    @Index(name = "idx_staff_person", columnList = "person_id"),
+    @Index(name = "idx_staff_matricula", columnList = "matricula")
+})
 @Getter
 @Setter
 @NoArgsConstructor
@@ -22,7 +25,7 @@ public class Staff {
     private Person person;
     
 
-    @Column(nullable = false, unique = true, length = 20)
+    @Column(name = "matricula", nullable = false, unique = true, length = 20)
     @NotBlank(message = "Matrícula é obrigatória para funcionários")
     private String matricula;
 

@@ -15,6 +15,14 @@ import java.util.List;
        uniqueConstraints = {
            @UniqueConstraint(name = "uk_user_client", columnNames = {"client_id"}),
            @UniqueConstraint(name = "uk_user_staff", columnNames = {"staff_id"})
+       },
+       indexes = {
+           @Index(name = "idx_users_login", columnList = "login"),
+           @Index(name = "idx_users_role", columnList = "role"),
+           @Index(name = "idx_users_type", columnList = "type"),
+           @Index(name = "idx_users_active", columnList = "active"),
+           @Index(name = "idx_users_client", columnList = "client_id"),
+           @Index(name = "idx_users_staff", columnList = "staff_id")
        })
 public class User implements UserDetails {
 
@@ -22,21 +30,21 @@ public class User implements UserDetails {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @Column(unique = true, nullable = false, length = 50)
+    @Column(name = "login", unique = true, nullable = false, length = 50)
     @NotBlank(message = "Login é obrigatório")
     private String login;
 
-    @Column(nullable = false)
+    @Column(name = "password", nullable = false)
     @NotBlank(message = "Senha é obrigatória")
     @Size(min = 6, message = "Senha deve ter pelo menos 6 caracteres")
     private String password;
 
     @Enumerated(EnumType.STRING)
-    @Column(nullable = false)
+    @Column(name = "role", nullable = false)
     private UserRole role = UserRole.CLIENT;
 
     @Enumerated(EnumType.STRING)
-    @Column(nullable = false)
+    @Column(name = "type", nullable = false)
     private UserType type = UserType.CLIENT;
 
     // Relacionamentos opcionais baseados no type
@@ -48,7 +56,7 @@ public class User implements UserDetails {
     @JoinColumn(name = "staff_id")
     private Staff staff;
 
-    @Column(nullable = false)
+    @Column(name = "active", nullable = false)
     private Boolean active = true;
 
     @Column(name = "created_at", nullable = false)

@@ -6,7 +6,7 @@ spring:
     name: mf-ws
 
   datasource:
-    url: jdbc:mariadb://localhost:3306/mf-db
+    url: jdbc:mariadb://localhost:3306/mf-db-fase1
     username: root
     password: mariadblocal
     driver-class-name: org.mariadb.jdbc.Driver
@@ -21,9 +21,9 @@ spring:
         format_sql: false
 
   flyway:
-    enabled: false #true
+    enabled: true
     table: flyway_schema_history
-    url: jdbc:mariadb://localhost:3306/mf-db
+    url: jdbc:mariadb://localhost:3306/mf-db-fase1
     user: root
     password: mariadblocal
     driver-class-name: org.mariadb.jdbc.Driver

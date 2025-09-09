@@ -13,7 +13,23 @@ import lombok.Setter;
 import java.time.LocalDateTime;
 
 @Entity
-@Table(name = "company")
+@Table(name = "company", 
+       uniqueConstraints = {
+           @UniqueConstraint(name = "uk_company_assistence", columnNames = {"assistence_id"}),
+           @UniqueConstraint(name = "uk_company_document", columnNames = {"document_number"})
+       },
+       indexes = {
+           @Index(name = "idx_company_assistence", columnList = "assistence_id"),
+           @Index(name = "idx_company_document", columnList = "document_number"),
+           @Index(name = "idx_company_activity", columnList = "activity_id"),
+           @Index(name = "idx_company_structure", columnList = "structure_id"),
+           @Index(name = "idx_company_feature", columnList = "feature"),
+           @Index(name = "idx_company_activity_type", columnList = "activity_type"),
+           @Index(name = "idx_company_income", columnList = "income"),
+           @Index(name = "idx_company_city", columnList = "comercial_city"),
+           @Index(name = "idx_company_state", columnList = "comercial_state"),
+           @Index(name = "idx_company_created", columnList = "created_at")
+       })
 @Getter
 @Setter
 @NoArgsConstructor
@@ -197,7 +213,7 @@ public class Company {
 
     // Enum para has_employees
     public enum HasEmployees {
-        yes, no
+        YES, NO
     }
 
     // Construtores de conveniência

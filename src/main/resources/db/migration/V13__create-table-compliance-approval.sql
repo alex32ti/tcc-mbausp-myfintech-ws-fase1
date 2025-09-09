@@ -2,7 +2,7 @@
 CREATE TABLE compliance_approval (
     id BIGINT AUTO_INCREMENT PRIMARY KEY,
     credit_request_id BIGINT NOT NULL,
-    approval_status VARCHAR(20) NOT NULL DEFAULT 'PENDING',
+    approval_status ENUM('PENDING', 'APPROVED', 'REJECTED') NOT NULL DEFAULT 'PENDING',
     
     -- Checklist de verificações
     document_verification BOOLEAN NOT NULL DEFAULT FALSE,
@@ -27,15 +27,12 @@ CREATE TABLE compliance_approval (
     CONSTRAINT fk_compliance_approval_credit_request 
         FOREIGN KEY (credit_request_id) REFERENCES credit_request(id),
     
-    -- Constraint para garantir que apenas um status seja válido
-    CONSTRAINT chk_approval_status 
-        CHECK (approval_status IN ('PENDING', 'APPROVED', 'REJECTED'))
+    -- Constraint único para garantir que cada credit_request tenha apenas uma compliance_approval
+    CONSTRAINT uk_compliance_approval_credit_request 
+        UNIQUE (credit_request_id),
+    
+    -- Índices para melhorar performance das consultas
+    INDEX idx_compliance_approval_credit_request_id (credit_request_id),
+    INDEX idx_compliance_approval_status (approval_status),
+    INDEX idx_compliance_approval_created_at (created_at)
 );
-
--- Índices para melhorar performance das consultas
-CREATE INDEX idx_compliance_approval_credit_request_id ON compliance_approval(credit_request_id);
-CREATE INDEX idx_compliance_approval_status ON compliance_approval(approval_status);
-CREATE INDEX idx_compliance_approval_created_at ON compliance_approval(created_at);
-
--- Índice único para garantir que cada credit_request tenha apenas uma compliance_approval
-CREATE UNIQUE INDEX uk_compliance_approval_credit_request ON compliance_approval(credit_request_id);

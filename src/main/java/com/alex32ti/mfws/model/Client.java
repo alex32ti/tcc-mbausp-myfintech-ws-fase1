@@ -8,7 +8,9 @@ import lombok.NoArgsConstructor;
 import lombok.Setter;
 
 @Entity
-@Table(name = "client")
+@Table(name = "client", indexes = {
+    @Index(name = "idx_client_person", columnList = "person_id")
+})
 @Getter
 @Setter
 @NoArgsConstructor
@@ -23,15 +25,15 @@ public class Client {
     private Person person;
 
     
-    @Column(nullable = false, length = 500)
+    @Column(name = "endereco", nullable = false, length = 500)
     @NotBlank(message = "Endereço é obrigatório para clientes")
     private String endereco;
 
-    @Column(nullable = false, length = 100)
+    @Column(name = "cidade", nullable = false, length = 100)
     @NotBlank(message = "Cidade é obrigatória para clientes")
     private String cidade;
 
-    @Column(nullable = false, length = 2)
+    @Column(name = "estado", nullable = false, length = 2)
     @NotBlank(message = "Estado é obrigatório para clientes")
     private String estado;
 

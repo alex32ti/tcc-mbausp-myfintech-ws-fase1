@@ -14,7 +14,7 @@ CREATE TABLE company (
     phone_number2 VARCHAR(20),
     email VARCHAR(255) NOT NULL,
     description TEXT,
-    has_employes ENUM('yes', 'no') NOT NULL DEFAULT 'no',
+    has_employes ENUM('YES', 'NO') NOT NULL DEFAULT 'NO',
     feature VARCHAR(50) NOT NULL,
     acting_time VARCHAR(50) NOT NULL,
     activity_type VARCHAR(50) NOT NULL,

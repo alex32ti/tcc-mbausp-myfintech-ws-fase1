@@ -2,7 +2,7 @@
 CREATE TABLE client_approval (
     id BIGINT AUTO_INCREMENT PRIMARY KEY,
     credit_request_id BIGINT NOT NULL,
-    approval_status VARCHAR(20) NOT NULL DEFAULT 'PENDING',
+    approval_status ENUM('PENDING', 'APPROVED', 'REJECTED') NOT NULL DEFAULT 'PENDING',
     
     -- Checklist de concordância do cliente
     terms_conditions BOOLEAN NOT NULL DEFAULT FALSE,
@@ -28,15 +28,12 @@ CREATE TABLE client_approval (
     CONSTRAINT fk_client_approval_credit_request 
         FOREIGN KEY (credit_request_id) REFERENCES credit_request(id),
     
-    -- Constraint para garantir que apenas um status seja válido
-    CONSTRAINT chk_client_approval_status 
-        CHECK (approval_status IN ('PENDING', 'APPROVED', 'REJECTED'))
+    -- Constraint único para garantir que cada credit_request tenha apenas uma client_approval
+    CONSTRAINT uk_client_approval_credit_request 
+        UNIQUE (credit_request_id),
+    
+    -- Índices para melhorar performance das consultas
+    INDEX idx_client_approval_credit_request_id (credit_request_id),
+    INDEX idx_client_approval_status (approval_status),
+    INDEX idx_client_approval_created_at (created_at)
 );
-
--- Índices para melhorar performance das consultas
-CREATE INDEX idx_client_approval_credit_request_id ON client_approval(credit_request_id);
-CREATE INDEX idx_client_approval_status ON client_approval(approval_status);
-CREATE INDEX idx_client_approval_created_at ON client_approval(created_at);
-
--- Índice único para garantir que cada credit_request tenha apenas uma client_approval
-CREATE UNIQUE INDEX uk_client_approval_credit_request ON client_approval(credit_request_id);

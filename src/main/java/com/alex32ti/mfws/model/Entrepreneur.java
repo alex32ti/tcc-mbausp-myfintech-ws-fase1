@@ -13,7 +13,23 @@ import lombok.Setter;
 import java.time.LocalDateTime;
 
 @Entity
-@Table(name = "entrepreneur")
+@Table(name = "entrepreneur",
+       uniqueConstraints = {
+           @UniqueConstraint(name = "uk_entrepreneur_assistence", columnNames = {"assistence_id"}),
+           @UniqueConstraint(name = "uk_entrepreneur_document", columnNames = {"document_number"})
+       },
+       indexes = {
+           @Index(name = "idx_entrepreneur_assistence", columnList = "assistence_id"),
+           @Index(name = "idx_entrepreneur_document", columnList = "document_number"),
+           @Index(name = "idx_entrepreneur_name", columnList = "name"),
+           @Index(name = "idx_entrepreneur_email", columnList = "email"),
+           @Index(name = "idx_entrepreneur_gender", columnList = "gender_id"),
+           @Index(name = "idx_entrepreneur_occupation", columnList = "occupation_id"),
+           @Index(name = "idx_entrepreneur_material_status", columnList = "material_status_id"),
+           @Index(name = "idx_entrepreneur_city", columnList = "address_city"),
+           @Index(name = "idx_entrepreneur_state", columnList = "address_state"),
+           @Index(name = "idx_entrepreneur_created", columnList = "created_at")
+       })
 @Getter
 @Setter
 @NoArgsConstructor
